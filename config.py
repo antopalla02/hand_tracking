@@ -31,3 +31,8 @@ CONNECTIONS = [
     (13, 17), (17, 18), (18, 19), (19, 20),
     (0, 17),                               
 ]
+
+#Finger count
+FINGERS = [(0,8), (0,12), (0,16), (0,20)]
+THUMB_REACH_THRESHOLD = 1.1  # d(4,17) / d(3,17): sopra = pollice esteso
+FINGERS_RATIO_THRESHOLD = 1.3  
