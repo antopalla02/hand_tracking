@@ -18,6 +18,7 @@ class HandDrawer:
         self.smoothed = None
         self.buffer = deque(maxlen=BUFFER_SIZE)
         self.color = DRAW_COLOR["default"]
+        self.active = False
 
     def stable_gesture(self, result):
         raw = "None"
@@ -31,6 +32,7 @@ class HandDrawer:
 
     def update(self, result, key):
         gesture = self.stable_gesture(result)
+        cv2.circle(self.canvas , (620,30), 10, self.color, -1 )
 
         if key == ord("a"):
             self.update_color(result)
