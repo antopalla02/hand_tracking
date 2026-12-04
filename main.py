@@ -3,6 +3,7 @@ import mediapipe as mp  # type: ignore
 import time
 from detector import create_detector
 from hand_tracking import draw_hands, draw_label
+from hand_drawing import HandDrawer
 from config import (
     FRAME_WIDTH, FRAME_HEIGHT,
     COLOR_TEXT, FONT_SCALE, TEXT_THICKNESS,
@@ -22,6 +23,8 @@ cap.set(cv2.CAP_PROP_FRAME_HEIGHT, FRAME_HEIGHT)
 
 detector = create_detector()
 time_sec = time.time()
+show_tracking = False
+drawer = HandDrawer()
 
 while True:
     ret, frame = cap.read()
@@ -33,14 +36,23 @@ while True:
     time_sec = time.time()
     timestamp_ms = int(time_sec * 1000)
     result = detector.recognize_for_video(image=mp_image, timestamp_ms=timestamp_ms)
-    labels = draw_hands(result, frame)
-    frame = cv2.flip(frame, 1)
-    draw_fps(frame, time_sec, prev_time_sec)
-    for label in labels:
-        draw_label(frame, label)
+    key = cv2.waitKey(1) & 0xFF
+    if key == ord("q"):
+        show_tracking = not show_tracking
+    if show_tracking:
+        labels = draw_hands(result, frame)
 
+    frame = cv2.flip(frame, 1)
+    if show_tracking:
+        draw_fps(frame, time_sec, prev_time_sec)
+        for label in labels:
+            draw_label(frame, label)
+    drawer.update(result)
+    gray = cv2.cvtColor(drawer.canvas, cv2.COLOR_BGR2GRAY)
+    _, mask = cv2.threshold(gray, 1, 255, cv2.THRESH_BINARY)
+    frame[mask > 0] = drawer.canvas[mask > 0]
     cv2.imshow("frame", frame)
-    if cv2.waitKey(1) & 0xFF == 27:  # ESC
+    if key == 27:  # ESC
         break
 
 cap.release()

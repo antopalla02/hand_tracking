@@ -6,7 +6,7 @@ FRAME_HEIGHT = 480
 
 # ML model from MediaPipe
 MODEL_PATH = "gesture_recognizer.task"
-NUM_HANDS = 2
+NUM_HANDS = 1
 
 # Circles and lines
 CIRCLE_RADIUS = 5        
@@ -36,3 +36,13 @@ CONNECTIONS = [
 FINGERS = [(0,8), (0,12), (0,16), (0,20)]
 THUMB_REACH_THRESHOLD = 1.1  # d(4,17) / d(3,17): sopra = pollice esteso
 FINGERS_RATIO_THRESHOLD = 1.3  
+
+# Drawing
+DRAW_GESTURE = "Pointing_Up"
+DRAW_COLOR = (128, 0, 128)
+DRAW_THICKNESS = 6
+FINGERTIP_INDEX = 8          
+SMOOTHING_ALPHA = 0.2        
+MIN_GESTURE_SCORE = 0.5
+MIN_VOTES = 5                
+BUFFER_SIZE = 10
