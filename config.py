@@ -5,7 +5,7 @@ FRAME_WIDTH = 640
 FRAME_HEIGHT = 480
 
 # ML model from MediaPipe
-MODEL_PATH = "hand_landmarker.task"
+MODEL_PATH = "gesture_recognizer.task"
 NUM_HANDS = 2
 
 # Circles and lines

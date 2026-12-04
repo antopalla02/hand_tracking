@@ -8,12 +8,10 @@ from config import (
     FONT_SCALE, TEXT_THICKNESS,
 )
 
-
 def to_pixel(point, width, height):
     x_pixel = int(point.x * width)
     y_pixel = int(point.y * height)
     return (x_pixel, y_pixel)
-
 
 def draw_hands(result, frame):
     labels = []
