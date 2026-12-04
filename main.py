@@ -47,7 +47,7 @@ while True:
         draw_fps(frame, time_sec, prev_time_sec)
         for label in labels:
             draw_label(frame, label)
-    drawer.update(result)
+    drawer.update(result, key)
     gray = cv2.cvtColor(drawer.canvas, cv2.COLOR_BGR2GRAY)
     _, mask = cv2.threshold(gray, 1, 255, cv2.THRESH_BINARY)
     frame[mask > 0] = drawer.canvas[mask > 0]

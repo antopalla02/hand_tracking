@@ -39,10 +39,19 @@ FINGERS_RATIO_THRESHOLD = 1.3
 
 # Drawing
 DRAW_GESTURE = "Pointing_Up"
-DRAW_COLOR = (128, 0, 128)
 DRAW_THICKNESS = 6
 FINGERTIP_INDEX = 8          
 SMOOTHING_ALPHA = 0.2        
 MIN_GESTURE_SCORE = 0.5
 MIN_VOTES = 5                
 BUFFER_SIZE = 10
+
+#SET COLOR
+DRAW_COLOR = {                # colori in BGR
+    "default": (0, 165, 255),     # arancione (all'avvio)
+    "1": (0, 0, 255),             # rosso
+    "2": (255, 0, 0),             # blu
+    "3": (0, 255, 0),             # verde
+    "4": (200, 0, 128),           # viola
+    "5": (255, 191, 0),           # azzurro
+}
