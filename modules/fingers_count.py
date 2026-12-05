@@ -1,6 +1,6 @@
 import math
 
-from config import FINGERS, FINGERS_RATIO_THRESHOLD, THUMB_REACH_THRESHOLD
+from config.config import FINGERS, FINGERS_RATIO_THRESHOLD, THUMB_REACH_THRESHOLD
 
 
 def dist_3d(p, q):

@@ -1,10 +1,10 @@
 import cv2
 import mediapipe as mp  # type: ignore
 import time
-from detector import create_detector
-from hand_tracking import draw_hands, draw_label
-from hand_drawing import HandDrawer
-from config import (
+from modules.detector import create_detector
+from modules.hand_tracking import draw_hands, draw_label
+from modules.hand_drawing import HandDrawer
+from config.config import (
     FRAME_WIDTH, FRAME_HEIGHT,
     COLOR_TEXT, FONT_SCALE, TEXT_THICKNESS,
 )

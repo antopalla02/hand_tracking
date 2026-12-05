@@ -1,6 +1,6 @@
 import mediapipe as mp  # type: ignore
 
-from config import MODEL_PATH, NUM_HANDS
+from config.config import MODEL_PATH, NUM_HANDS
 
 
 def create_detector():

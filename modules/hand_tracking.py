@@ -1,7 +1,7 @@
 import cv2
 
-from fingers_count import count_raised_fingers
-from config import (
+from modules.fingers_count import count_raised_fingers
+from config.config import (
     FRAME_WIDTH, FRAME_HEIGHT,
     CIRCLE_RADIUS, CIRCLE_THICKNESS, LINE_THICKNESS,
     COLOR_RIGHT, COLOR_LEFT, COLOR_LINE, CONNECTIONS,

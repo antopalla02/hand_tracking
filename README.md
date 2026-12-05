@@ -34,10 +34,10 @@ Colours: 1 finger red, 2 blue, 3 green, 4 purple, 5 azure. The default colour is
 ```bash
 python -m venv .venv
 .venv\Scripts\activate        # Windows
-pip install -r requirements.txt
+pip install -r config/requirements.txt
 ```
 
-The model file `gesture_recognizer.task` is included in the repository.
+The model files in `models/` are included in the repository.
 
 ## Usage
 
@@ -47,14 +47,16 @@ python main.py
 
 ## Project structure
 
-| File | Content |
+| Path | Content |
 |---|---|
 | `main.py` | Main loop: capture, detection, display, key handling |
-| `detector.py` | Creates the MediaPipe Gesture Recognizer |
-| `hand_tracking.py` | Draws landmarks, connections and labels |
-| `fingers_count.py` | Raised-finger counting from 3D landmarks |
-| `hand_drawing.py` | `HandDrawer`: canvas, smoothing, gesture buffer, colour |
-| `config.py` | All settings (resolution, colours, thresholds) |
+| `modules/detector.py` | Creates the MediaPipe Gesture Recognizer |
+| `modules/hand_tracking.py` | Draws landmarks, connections and labels |
+| `modules/fingers_count.py` | Raised-finger counting from 3D landmarks |
+| `modules/hand_drawing.py` | `HandDrawer`: canvas, smoothing, gesture buffer, colour |
+| `config/config.py` | All settings (resolution, colours, thresholds) |
+| `config/requirements.txt` | Python dependencies |
+| `models/` | MediaPipe model files (`gesture_recognizer.task`, `hand_landmarker.task`) |
 
 ## Known limitations
 

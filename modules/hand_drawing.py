@@ -1,10 +1,10 @@
 import cv2
 import numpy as np
 from collections import deque, Counter
-from fingers_count import count_raised_fingers
+from modules.fingers_count import count_raised_fingers
 
-from hand_tracking import to_pixel
-from config import (
+from modules.hand_tracking import to_pixel
+from config.config import (
     FRAME_WIDTH, FRAME_HEIGHT,
     DRAW_GESTURE, DRAW_COLOR, DRAW_THICKNESS,
     SMOOTHING_ALPHA, MIN_GESTURE_SCORE, MIN_VOTES, BUFFER_SIZE,
