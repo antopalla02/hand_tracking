@@ -58,7 +58,3 @@ python main.py
 | `config/requirements.txt` | Python dependencies |
 | `models/` | MediaPipe model files (`gesture_recognizer.task`, `hand_landmarker.task`) |
 
-## Known limitations
-
-- Finger counting is unreliable for the thumb when the hand is seen edge-on.
-- Drawing uses the first detected hand only.
