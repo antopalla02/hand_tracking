@@ -56,7 +56,3 @@ python main.py
 | `hand_drawing.py` | `HandDrawer`: canvas, smoothing, gesture buffer, colour |
 | `config.py` | All settings (resolution, colours, thresholds) |
 
-## Known limitations
-
-- Finger counting is unreliable for the thumb when the hand is seen edge-on.
-- Drawing uses the first detected hand only.
